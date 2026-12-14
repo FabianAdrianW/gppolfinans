@@ -436,7 +436,10 @@ def index():
     ld = {"@context":"https://schema.org","@type":"InsuranceAgency","@id":SITE+"/#agency","name":"Polfinans Grupa Partnerska","url":"https://www.gppolfinans.pl/","telephone":PHONE,"email":MAIL,
           "address":{"@type":"PostalAddress","streetAddress":ADDR1,"postalCode":"54-156","addressLocality":"Wrocław","addressCountry":"PL"},
           "hasMap":MAPS,"areaServed":["Wrocław","Polska"],"logo":SITE+"/img/hero-dom-800.webp","legalName":"Anna Wojda POLFINANS","vatID":"PL"+NIP.replace("-",""),"sameAs":[FB],
-          "image":"https://www.gppolfinans.pl/img/hero-dom.webp","inLanguage":["pl","en"]}
+          "image":"https://www.gppolfinans.pl/img/hero-dom.webp","inLanguage":["pl","en"],
+          "description":"Multiagencja ubezpieczeniowa z Wrocławia. Porównuje oferty kilku towarzystw, pomaga zawrzeć umowę i przejść przez likwidację szkody. Ubezpieczenia domu i mieszkania, samochodu, na życie, podróżne, firmowe i rolne.",
+          "identifier":{"@type":"PropertyValue","propertyID":"Numer w rejestrze agentów KNF","value":"11200056/A","url":KNF_URL},
+          "knowsAbout":["ubezpieczenie domu","ubezpieczenie samochodu OC i AC","ubezpieczenie na życie","ubezpieczenie podróżne","ubezpieczenie firmy","ubezpieczenie gospodarstwa rolnego","likwidacja szkody"]}
     ld_site = {"@context":"https://schema.org","@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Polfinans","inLanguage":["pl","en"],"publisher":{"@id":SITE+"/#agency"}}
     extra = f'<link rel="preload" as="image" href="img/hero-dom-800.webp" imagesrcset="img/hero-dom-800.webp 800w, img/hero-dom.webp 1600w" imagesizes="(min-width:960px) 50vw, 100vw">\n<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script type="application/ld+json">{json.dumps(ld_site, ensure_ascii=False)}</script>\n'
     return head("Polfinans Grupa Partnerska | Doradztwo ubezpieczeniowe, Wrocław",
